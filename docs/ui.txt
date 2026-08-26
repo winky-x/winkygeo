@@ -1,0 +1,82 @@
+C:\Users\login\Desktop\yyy\src\components\Features.tsx see this for the second page copy it exact but replace its context for our applied
+C:\Users\login\Desktop\yyy\src\components\LiquidGlassButton.tsx this as the main liquid glass btn this is nto design but made compoenent and copy this exact in our app and use it for the header
+C:\Users\login\Desktop\yyy\src\components\Header.tsx use this typer of ehader but make it a bit transparent and use glass orphism in it and also make it in the layout asin the image upladed
+C:\Users\login\Desktop\WinkyXlanding\src\components\GradualBlur.jsx tis for a component to be applied to the top when scroolled in the header above the header
+C:\Users\login\Desktop\WinkyXlanding\src\components\GradualBlur.css also css
+
+
+liquid glass design
+Here are the exact styles and CSS implementations used in the codebase for the **Liquid Glass** design:
+
+---
+
+### 1. The Core CSS Rules ([`src/index.css`](file:///c:/Users/login/Desktop/WinkyXlanding/src/index.css#L55-L80))
+
+```css
+/* Base Container */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pseudo-element Refraction Border (Mask Gradient) */
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+```
+
+---
+
+### 2. Input Capsule Implementation Pattern ([`src/pages/Testing.tsx`](file:///c:/Users/login/Desktop/WinkyXlanding/src/pages/Testing.tsx#L168-L177))
+
+```tsx
+<div className="liquid-glass rounded-full p-2 flex items-center w-full max-w-[320px] sm:max-w-sm">
+  <input 
+    type="email" 
+    placeholder="Your Best Email" 
+    className="bg-transparent outline-none border-none flex-1 px-4 text-sm font-sans text-white placeholder-white/60" 
+  />
+  <button className="font-medium text-sm px-6 py-2.5 rounded-full bg-white text-black hover:opacity-90 whitespace-nowrap">
+    Early Access
+  </button>
+</div>
+```
+
+---
+
+### 4. High-Frost Modal Variant ([`src/App.tsx`](file:///c:/Users/login/Desktop/WinkyXlanding/src/App.tsx#L200-L202))
+
+```tsx
+className="liquid-glass w-full max-w-md p-8 rounded-3xl shadow-[0_0_80px_rgba(0,0,0,0.5)] relative"
+style={{
+  background: 'rgba(255, 255, 255, 0.06)',
+  backdropFilter: 'blur(24px)',
+  WebkitBackdropFilter: 'blur(24px)'
+}}
+```
+
+using this exact liquid glass design upgrade the whole app frontend and also the hero into the upload teh card use the exact liquid glass design exact
