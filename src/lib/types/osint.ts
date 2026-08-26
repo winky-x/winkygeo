@@ -43,6 +43,7 @@ export interface VisualAnalysisData {
     drivingSide: 'Left-hand drive' | 'Right-hand drive' | 'Uncertain';
     surfaceType: string;
     guardrailStyle?: string;
+    bollardType?: string;
   };
   licensePlateStyle?: {
     aspectRatio: string;

@@ -85,7 +85,7 @@ RETURN ONLY A VALID JSON OBJECT MATCHING THIS EXACT SCHEMA (NO MARKDOWN TEXT, NO
           ],
           tools: [
             {
-              googleSearch: {}, // Live Google Search Grounding
+              google_search: {}, // Live Google Search Grounding
             },
           ],
           generationConfig: {

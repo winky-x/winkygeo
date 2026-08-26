@@ -111,40 +111,51 @@ ${userHint ? `CRITICAL USER-PROVIDED CLUE/CONTEXT: "${userHint}"\n` : ''}
 4. OPENSTREETMAP SPATIAL GEODATA CANDIDATES:
 ${JSON.stringify(geoSearch.candidates.slice(0, 4), null, 2)}
 
-=== STRICT ANTI-HALLUCINATION & PINPOINT ACCURACY RULES ===
-1. EVIDENTIARY TRIANGULATION: Ground your conclusion in at least 2 independent converging signals (e.g. OCR text match + architectural vernacular; minarets/domes + historical city quarter).
-2. EXACT PINPOINT COORDINATES (CRITICAL): You MUST query Google Search to get the EXACT latitude and longitude of the SPECIFIC identified building, monument, or mosque (e.g. Wazir Khan Mosque = 31.5831° N, 74.3233° E). NEVER return generic city-center or regional coordinates.
-3. CONTRADICTION RESOLUTION: Explicitly explain and resolve potential contradictions.
-4. CALIBRATED CONFIDENCE: Assign confidence (0-100) based on evidentiary completeness. If the location is narrowed down to a specific landmark, score >= 92.
+=== 4-STAGE SYSTEMATIC OSINT REVERSE-SEARCH & BAYESIAN SYNTHESIS ===
+
+STAGE 1: VISUAL DECONSTRUCTION & ENTITY DISCOVERY
+- Analyze visual clues, materials, shapes, and distinctive structures (sculptures, architectural anomalies, civic monuments, religious domes/minarets).
+- Formulate high-signal descriptive search queries to identify the exact entity name, creator, or building title via Google Search.
+
+STAGE 2: PROVENANCE & CURRENT INSTALLATION SITE VERIFICATION
+- Use Google Search Grounding to verify where this identified structure or sculpture is CURRENTLY physically located.
+- Check its real-world permanent installation site (e.g. beach dunes, specific park grounds, street intersection, museum plaza).
+
+STAGE 3: CONTRADICTION RESOLUTION & ENVIRONMENT MATCHING
+- Verify that the identified site's environment matches the visual background (coastal sand dunes, regional flora, road infrastructure, language scripts).
+
+STAGE 4: PINPOINT COORDINATE RESOLUTION
+- Extract the exact latitude and longitude corresponding to the physical ground footprint of the structure (pinpoint precision).
+- NEVER return generic municipal centroids, regional centers, or water bodies.
 
 RETURN ONLY A VALID JSON OBJECT MATCHING THIS EXACT SCHEMA (NO MARKDOWN TEXT, NO BACKTICKS):
 {
   "candidates": [
     {
       "rank": 1,
-      "country": "Country Name",
-      "stateOrRegion": "State, Province, or Administrative Region",
-      "cityOrTown": "City or Municipality Name",
-      "formattedAddress": "Specific Landmark/Building or Street Name, Area, City, State, Country",
-      "latitude": 31.5831,
-      "longitude": 74.3233,
-      "confidenceScore": 95,
-      "uncertaintyRadiusMeters": 30,
+      "country": "<Country Name>",
+      "stateOrRegion": "<State, Province, or Administrative Region>",
+      "cityOrTown": "<City or Municipality Name>",
+      "formattedAddress": "<Specific Landmark / Sculpture / Street Name, Area, City, State, Country>",
+      "latitude": <numeric latitude between -90 and 90>,
+      "longitude": <numeric longitude between -180 and 180>,
+      "confidenceScore": <integer between 0 and 100>,
+      "uncertaintyRadiusMeters": <radius in meters, e.g. 25>,
       "evidence": {
-        "visualClues": ["Specific visual clue 1", "Specific visual clue 2"],
-        "ocrMatches": ["Specific OCR text match 1"],
-        "sunAngleMatch": "Explanation of solar altitude/shadow alignment with latitude",
-        "geographicalFeatures": ["Verified geographical or structural landmark"],
-        "contradictionsResolved": ["Resolution of any apparent conflicting signals"]
+        "visualClues": ["<Specific visual clue 1>", "<Specific visual clue 2>"],
+        "ocrMatches": ["<Specific OCR text match or entity keyword>"],
+        "sunAngleMatch": "<Solar altitude / shadow alignment analysis>",
+        "geographicalFeatures": ["<Verified geographical or structural landmark>"],
+        "contradictionsResolved": ["<Resolution of any apparent conflicting signals>"]
       },
-      "reasoningSummary": "2-3 dense, rigorous sentences detailing the exact forensic evidentiary chain leading to this pinpoint location."
+      "reasoningSummary": "<2-3 dense sentences explaining the forensic evidentiary chain, Google Search verification, and exact pinpoint coordinates>"
     }
   ],
   "reasoningChain": [
-    "Step 1: Visual scene analysis identified...",
-    "Step 2: Multilingual OCR extracted...",
-    "Step 3: Solar geometry verified...",
-    "Step 4: Spatial database & Google Search confirmed..."
+    "Step 1: Visual scene analysis deconstructed...",
+    "Step 2: Google Search reverse-investigation identified...",
+    "Step 3: Solar geometry and environmental biome verified...",
+    "Step 4: Spatial database & street-level ground truth confirmed..."
   ]
 }`;
 
@@ -155,7 +166,7 @@ RETURN ONLY A VALID JSON OBJECT MATCHING THIS EXACT SCHEMA (NO MARKDOWN TEXT, NO
           contents: [{ parts: [{ text: prompt }] }],
           tools: [
             {
-              googleSearch: {}, // Live Google Search Grounding
+              google_search: {}, // Official REST Google Search Grounding
             },
           ],
           generationConfig: {

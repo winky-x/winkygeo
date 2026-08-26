@@ -66,6 +66,11 @@ ${userHint ? `CRITICAL USER-PROVIDED CLUE/CONTEXT: "${userHint}"\n` : ''}
    - REAR COLORATION: Yellow rear plates (United Kingdom, Netherlands, Israel, Colombia commercial).
    - VEHICLE COMPOSITION: Kei cars / compact vans (Japan), tuk-tuks / auto-rickshaws (South/Southeast Asia), pickup truck prevalence (USA, Thailand, Australia).
 
+5. PUBLIC ART, SCULPTURE, MONUMENT & ANOMALOUS STRUCTURE FORENSICS:
+   - ANOMALOUS SCULPTURES & STRUCTURES: Identify unique public art sculptures, architectural anomalies, kinetic artworks, pavilions, modern monoliths, and monumental installations.
+   - MATERIAL & GEOMETRY: Painted polyurethane/fiberglass, Corten weathering steel, modular geometric block assemblies, brutalist cast concrete, bronze/marble, pop-art oversized objects.
+   - PROVENANCE & RELOCATION TRACKING: Note that modern public artworks often have exhibition histories (e.g. temporary museum displays before permanent outdoor installation). Formulate targeted search queries to track down their current real-world geographic home.
+
 RETURN ONLY A VALID JSON OBJECT MATCHING THIS EXACT SCHEMA (NO MARKDOWN TEXT, NO BACKTICKS, NO PROSE):
 {
   "architecturalStyles": ["Detailed vernacular architecture description 1", "Description 2"],

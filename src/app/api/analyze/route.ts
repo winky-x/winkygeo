@@ -251,38 +251,33 @@ export async function POST(req: NextRequest) {
 
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${geminiKey.trim()}`;
 
-        const prompt = `YOU ARE A WORLD-CLASS OSINT FORENSIC GEOLOCATION ANALYST.
-YOUR MISSION: Perform a rigorous, multi-vector forensic visual analysis of this image to determine its exact, verified real-world location down to the specific building, street, or landmark.
+        // ── Stage 1: Visual Perception & High-Signal Search Query Synthesis ──
+        const visionPrompt = `YOU ARE A WORLD-CLASS OSINT VISUAL RECONNAISSANCE SPECIALIST.
+Examine this image with forensic precision and extract:
+1. The prominent structure, artwork, sculpture, building, or landmark (geometry, colors, materials, style).
+2. Any visible OCR text, symbols, signage, or script.
+3. The background environment (biome, terrain, architecture, probable country).
+4. Exactly 3 high-signal Google Search queries to discover its canonical entity name, artist/architect, and exact real-world installation address.
 
 ${hint ? `CRITICAL USER-PROVIDED CLUE/CONTEXT: "${hint}"\n` : ''}
 
-=== STRICT ANTI-HALLUCINATION & PINPOINT ACCURACY RULES ===
-1. ABSOLUTE TRUTH: Report ONLY what is physically verifiable in the image pixels. Never fabricate, guess, or invent landmarks, store names, or street numbers.
-2. EXACT PINPOINT COORDINATES (CRITICAL): Obtain the EXACT latitude and longitude of the SPECIFIC landmark, building, street, or mosque identified (e.g. Wazir Khan Mosque is at 31.5831° N, 74.3233° E). NEVER return generic city-center or regional coordinates (like 31.5204).
-3. HIERARCHICAL REASONING: Identify the exact building/monument name ➔ historical quarter / street ➔ city ➔ state ➔ country.
-4. CALIBRATED CONFIDENCE: If the location is identified to a specific building/landmark, assign confidence >= 92. If narrowed only to a city/region, assign 70-85.
-
-=== FORENSIC EVIDENCE CHECKLIST ===
-- MULTILINGUAL OCR: Transcribe all visible scripts (Arabic, Cyrillic, Latin, Devanagari, Kanji/Hanzi, Hangul, Greek, Thai, Urdu, etc.), shopfront brands, highway route shields (e.g. N-5, A-1, US-101, SS-163), domain suffixes (.pk, .jp, .it, .de), and phone area codes.
-- ROAD & INFRASTRUCTURE: Driving side (Left-hand vs Right-hand drive), road striping (white vs yellow, dashed vs solid), roadside delineators/bollards, utility pole patterns (concrete perforations vs wooden A-frames).
-- ARCHITECTURAL TYPOLOGY: Minarets, octagonal towers, fresco kashi-kari tilework, domes, roof styles (terracotta pantiles, slate mansard, corrugated zinc), masonry/facade brickwork, balcony railings.
-- BOTANY & BIOME: Specific tree species (stone pine, birch, eucalyptus, date palm), soil color (red laterite, dark loam, arid limestone), terrain contours.
-
-RETURN ONLY A VALID JSON OBJECT MATCHING THIS EXACT SCHEMA (NO MARKDOWN TEXT, NO BACKTICKS):
+RETURN ONLY A VALID JSON OBJECT (NO MARKDOWN, NO PROSE):
 {
-  "locationName": "Precise Landmark or City, Country (e.g. Wazir Khan Mosque, Lahore, Pakistan)",
-  "formattedAddress": "Specific Building/Mosque/Street, Neighborhood/Quarter, City, State, Country",
-  "latitude": 31.5831,
-  "longitude": 74.3233,
-  "confidenceScore": 95,
-  "reasoning": "2-3 dense, precise sentences detailing the exact visual clues, minarets, tilework, and forensic evidence used to identify this exact landmark."
+  "entityGuess": "Identified entity name or detailed visual description",
+  "visualDescription": "Detailed visual description of materials, colors, and structure",
+  "searchQueries": [
+    "Query 1: targeted entity or visual description search",
+    "Query 2: location and address search",
+    "Query 3: coordinates and street intersection search"
+  ],
+  "environmentClues": "Identified terrain, biome, road features, or regional architecture"
 }`;
 
-        const json = await fetchGeminiWithFallback(endpoint, {
+        const visionRes = await fetchGeminiWithFallback(endpoint, {
           contents: [
             {
               parts: [
-                { text: prompt },
+                { text: visionPrompt },
                 {
                   inline_data: {
                     mime_type: mimeType,
@@ -292,31 +287,95 @@ RETURN ONLY A VALID JSON OBJECT MATCHING THIS EXACT SCHEMA (NO MARKDOWN TEXT, NO
               ],
             },
           ],
-          tools: [
-            {
-              googleSearch: {}, // Live Google Search Grounding Tool
-            },
-          ],
           generationConfig: {
             temperature: 0.05,
           },
         });
 
-        const text = json.candidates?.[0]?.content?.parts?.[0]?.text;
+        const visionText = visionRes.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        let visionData = {
+          entityGuess: 'Unknown landmark or structure',
+          visualDescription: 'Identified visual features',
+          searchQueries: [hint || 'Landmark location coordinates'],
+          environmentClues: 'Local landscape',
+        };
 
-        if (!text) {
-          throw new Error('Gemini API did not return any textual response.');
+        try {
+          const match = visionText.match(/\{[\s\S]*\}/);
+          if (match) {
+            visionData = JSON.parse(match[0]);
+          }
+        } catch (e) {
+          console.warn('Vision parse fallback:', e);
+        }
+
+        sendEvent('step', {
+          step: 3,
+          text: `Entity identified (${visionData.entityGuess.slice(0, 45)}) — executing Google Search Grounding`,
+          completed: true,
+        });
+
+        sendEvent('step', {
+          step: 4,
+          text: 'Triangulating real-world street coordinates via live Google Search',
+          completed: false,
+        });
+
+        // ── Stage 2: Live Grounded Google Search for Ground-Truth Coordinates ──
+        const searchPrompt = `YOU ARE A REAL-WORLD GEOLOCATION OSINT VERIFIER EQUIPPED WITH LIVE GOOGLE SEARCH GROUNDING.
+
+EVIDENCE FROM VISUAL RECONNAISSANCE:
+- Core Entity: ${visionData.entityGuess}
+- Visual Characteristics: ${visionData.visualDescription}
+- Environment / Biome: ${visionData.environmentClues}
+- High-Signal Search Queries: ${(visionData.searchQueries || []).join(' | ')}
+${hint ? `- User Context: "${hint}"` : ''}
+
+MISSION:
+1. Actively execute Google Search using the queries above to verify the EXACT real-world location and current installation site of this specific entity/structure.
+2. Retrieve the EXACT latitude and longitude corresponding to the physical ground footprint of the structure (e.g. rooftop or plot precision).
+3. NEVER return generic city centroids or water bodies. Pinpoint the specific street, park, beach dune, or address.
+
+RETURN ONLY A VALID JSON OBJECT (NO MARKDOWN TEXT, NO BACKTICKS):
+{
+  "locationName": "Exact Landmark Name, City/Town, Country",
+  "formattedAddress": "Specific Street / Beach / Park Plot, Neighborhood, City, State/Province, Country",
+  "latitude": 52.4613,
+  "longitude": 4.5670,
+  "confidenceScore": 96,
+  "reasoning": "2-3 dense sentences explaining the visual identification, Google Search confirmation, and exact pinpoint coordinates."
+}`;
+
+        const searchRes = await fetchGeminiWithFallback(endpoint, {
+          contents: [
+            {
+              parts: [{ text: searchPrompt }],
+            },
+          ],
+          tools: [
+            {
+              google_search: {}, // Live Google Search Grounding Tool
+            },
+          ],
+          generationConfig: {
+            temperature: 0.02,
+          },
+        });
+
+        const searchText = searchRes.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!searchText) {
+          throw new Error('Gemini Search Grounding did not return a valid response.');
         }
 
         let parsed: AnalysisPayload;
         try {
-          const jsonMatch = text.match(/\{[\s\S]*\}/);
+          const jsonMatch = searchText.match(/\{[\s\S]*\}/);
           if (!jsonMatch) {
-            throw new Error('No JSON object found in response');
+            throw new Error('No JSON object found in search response');
           }
           parsed = JSON.parse(jsonMatch[0]) as AnalysisPayload;
         } catch (parseErr) {
-          throw new Error(`Failed to parse AI response: ${text.slice(0, 150)}...`);
+          throw new Error(`Failed to parse AI search response: ${searchText.slice(0, 150)}...`);
         }
 
         if (typeof parsed.latitude !== 'number' || typeof parsed.longitude !== 'number') {
@@ -324,14 +383,8 @@ RETURN ONLY A VALID JSON OBJECT MATCHING THIS EXACT SCHEMA (NO MARKDOWN TEXT, NO
         }
 
         sendEvent('step', {
-          step: 3,
-          text: 'Scanning image for recognizable landmarks, signage & visual clues',
-          completed: true,
-        });
-
-        sendEvent('step', {
           step: 4,
-          text: 'Triangulating geographic coordinates & Google Search verification',
+          text: 'Forensic triangulation confirmed with Google Search Grounding',
           completed: true,
         });
 
@@ -341,7 +394,7 @@ RETURN ONLY A VALID JSON OBJECT MATCHING THIS EXACT SCHEMA (NO MARKDOWN TEXT, NO
           formattedAddress: parsed.formattedAddress,
           latitude: parsed.latitude,
           longitude: parsed.longitude,
-          confidenceScore: parsed.confidenceScore || 92,
+          confidenceScore: parsed.confidenceScore || 95,
           reasoning: parsed.reasoning,
           mode: 'fast',
         });
