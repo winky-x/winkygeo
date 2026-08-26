@@ -43,11 +43,11 @@ export default function InvestigatePage() {
   useEffect(() => {
     if (typeof window !== 'undefined' && !hasStartedRef.current) {
       hasStartedRef.current = true;
-      const storedImage = sessionStorage.getItem('geoai_target_image');
-      const storedHint = sessionStorage.getItem('geoai_target_hint') || '';
-      const rawMode = sessionStorage.getItem('geoai_target_mode') || 'fast';
+      const storedImage = sessionStorage.getItem('winkygeo_target_image') || sessionStorage.getItem('geoai_target_image');
+      const storedHint = sessionStorage.getItem('winkygeo_target_hint') || sessionStorage.getItem('geoai_target_hint') || '';
+      const rawMode = sessionStorage.getItem('winkygeo_target_mode') || sessionStorage.getItem('geoai_target_mode') || 'fast';
       const mode = rawMode === 'agent' || rawMode === 'deep' ? 'agent' : 'fast';
-      const savedKey = localStorage.getItem('geoai_gemini_key') || '';
+      const savedKey = localStorage.getItem('winkygeo_gemini_key') || localStorage.getItem('geoai_gemini_key') || '';
 
       setTargetMode(mode);
 

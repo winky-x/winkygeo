@@ -117,9 +117,9 @@ export const HeroUploadCard: React.FC<HeroUploadCardProps> = ({ onDirectInvestig
     if (!selectedImage) return;
 
     try {
-      sessionStorage.setItem('geoai_target_image', selectedImage);
-      sessionStorage.setItem('geoai_target_hint', hintText);
-      sessionStorage.setItem('geoai_target_mode', selectedMode);
+      sessionStorage.setItem('winkygeo_target_image', selectedImage);
+      sessionStorage.setItem('winkygeo_target_hint', hintText);
+      sessionStorage.setItem('winkygeo_target_mode', selectedMode);
     } catch (e) {
       console.warn('Storage quota note:', e);
     }

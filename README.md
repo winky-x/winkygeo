@@ -1,6 +1,6 @@
-# GeoAI — Multi-Agent OSINT Geolocation Intelligence Platform
+# WinkyGeo — Multi-Agent OSINT Geolocation Intelligence Platform
 
-A fullstack agentic geolocation intelligence application inspired by **GeoSeer**. An uploaded photo or video frame is parsed through a parallel 7-agent pipeline to pinpoint coordinates, confidence scores, and a step-by-step verifiable reasoning chain.
+A fullstack agentic geolocation intelligence application powered by **WinkyGeo**. An uploaded photo or video frame is parsed through a parallel multi-agent pipeline to pinpoint coordinates, confidence scores, and a step-by-step verifiable reasoning chain.
 
 ---
 

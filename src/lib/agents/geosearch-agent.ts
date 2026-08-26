@@ -46,7 +46,7 @@ export async function runGeoSearchAgent(
 
       const res = await fetch(url, {
         headers: {
-          'User-Agent': 'GeoAI-OSINT-Intelligence/2.0 (contact: support@geoai-osint.org)',
+          'User-Agent': 'WinkyGeo-OSINT-Intelligence/2.0 (contact: support@winkygeo-osint.org)',
           'Accept-Language': 'en',
         },
         signal: controller.signal,

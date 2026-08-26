@@ -309,12 +309,10 @@ export const GeolocationMap: React.FC<GeolocationMapProps> = ({
             WebkitBackdropFilter: 'blur(20px)',
           }}
         >
-          <div className="w-5 h-5 rounded-full bg-gradient-to-tr from-cyan-400 via-sky-400 to-blue-600 flex items-center justify-center text-slate-950 shadow-[0_0_12px_rgba(0,240,255,0.6)]">
-            <Globe2 className="w-3 h-3 text-slate-950" />
+          <div className="flex items-center space-x-1 px-3 py-1.5 rounded-full liquid-glass bg-slate-950/80 backdrop-blur-md border border-cyan-500/30 text-xs font-semibold tracking-wider text-cyan-300 shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+            <Globe2 className="w-3.5 h-3.5 text-cyan-400" />
+            <span>WinkyGeo</span>
           </div>
-          <span className="text-xs sm:text-sm font-bold tracking-wide text-slate-100 group-hover:text-cyan-300 transition-colors">
-            GeoSeer
-          </span>
         </Link>
       </div>
 

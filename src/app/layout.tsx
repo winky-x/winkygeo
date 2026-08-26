@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'GeoAI - Agentic OSINT Geolocation Intelligence Platform',
+  title: 'WinkyGeo - Autonomous OSINT Geolocation Intelligence Platform',
   description:
-    'Multi-agent OSINT geolocation system powered by Gemini 3.1 Flash Lite, EXIF forensics, SunCalc solar modeling, and OpenStreetMap spatial synthesis.',
+    'Decompose any photo or video frame into geographic coordinates, satellite geometry matches, and verifiable evidentiary reasoning.',
 };
 
 export default function RootLayout({

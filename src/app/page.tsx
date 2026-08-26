@@ -96,9 +96,9 @@ export default function LandingPage() {
 
   const handleLaunchPreset = (preset: typeof PRESET_SAMPLES[0]) => {
     try {
-      sessionStorage.setItem('geoai_target_image', preset.imageUrl);
-      sessionStorage.setItem('geoai_target_hint', preset.hint);
-      sessionStorage.setItem('geoai_target_mode', 'fast');
+      sessionStorage.setItem('winkygeo_target_image', preset.imageUrl);
+      sessionStorage.setItem('winkygeo_target_hint', preset.hint);
+      sessionStorage.setItem('winkygeo_target_mode', 'fast');
     } catch (e) {
       console.warn('Storage error:', e);
     }
@@ -169,7 +169,7 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer className="border-t border-slate-800/80 bg-slate-950/60 py-6 text-center text-xs font-mono text-slate-500">
-        GeoSeer AI • Liquid Glass Design System • Powered by Gemini 3.1 Flash Lite
+        WinkyGeo AI • Liquid Glass Design System • Powered by Gemini 3.1 Flash Lite
       </footer>
     </div>
   );

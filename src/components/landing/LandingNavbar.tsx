@@ -72,7 +72,7 @@ export const LandingNavbar: React.FC = () => {
               <span className="absolute -top-0.5 -right-0.5 w-[7px] h-[7px] rounded-full bg-emerald-400 animate-ping" />
             </div>
             <span className="text-[17px] font-bold text-white tracking-tight whitespace-nowrap">
-              GeoSeer
+              WinkyGeo
             </span>
           </Link>
 
