@@ -58,9 +58,8 @@ export const LandingNavbar: React.FC = () => {
             transition:
               'width 0.45s cubic-bezier(0.16, 1, 0.3, 1), padding 0.45s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
-          className={`rounded-full flex items-center select-none overflow-hidden pointer-events-auto transition-all ${
-            isScrolled ? 'justify-center px-3.5' : 'justify-between px-4 sm:px-5'
-          }`}
+          className={`rounded-full flex items-center select-none overflow-hidden pointer-events-auto transition-all ${isScrolled ? 'justify-center px-3.5' : 'justify-between px-4 sm:px-5'
+            }`}
         >
           {/* ─── Left: Brand / Logo (Permanently Centered & Stable) ─── */}
           <Link
@@ -78,11 +77,10 @@ export const LandingNavbar: React.FC = () => {
 
           {/* ─── Right: Nav Links + Cockpit Button (Smooth Blur Fade) ─── */}
           <div
-            className={`flex items-center gap-5 sm:gap-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              isScrolled
+            className={`flex items-center gap-5 sm:gap-6 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${isScrolled
                 ? 'opacity-0 filter blur-md pointer-events-none max-w-0 -translate-x-3 overflow-hidden'
                 : 'opacity-100 filter-none pointer-events-auto max-w-[500px] translate-x-0 pl-6'
-            }`}
+              }`}
           >
             <nav className="hidden md:flex items-center gap-4 lg:gap-5 text-[13.5px] font-sans font-semibold tracking-wider uppercase text-slate-300">
               <a

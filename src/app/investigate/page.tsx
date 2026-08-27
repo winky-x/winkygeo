@@ -167,9 +167,9 @@ export default function InvestigatePage() {
   };
 
   return (
-    <div className="w-screen h-screen bg-[#050914] text-slate-100 flex flex-col md:flex-row overflow-hidden font-sans">
-      {/* Left 3D Globe / Satellite Map (70% width) */}
-      <div className="w-full md:w-[68%] lg:w-[72%] h-[55vh] md:h-full relative order-2 md:order-1">
+    <div className="w-screen h-screen bg-[#050914] text-slate-100 flex flex-col md:flex-row overflow-hidden font-sans relative">
+      {/* 3D Globe / Satellite Map (Full-screen background on mobile, 70% width on desktop) */}
+      <div className="absolute inset-0 w-full h-full md:relative md:w-[68%] lg:w-[72%] md:h-full z-0">
         <GeolocationMap
           latitude={result?.latitude}
           longitude={result?.longitude}
@@ -181,8 +181,8 @@ export default function InvestigatePage() {
         />
       </div>
 
-      {/* Right Minimal Clean Sidebar (30% width) */}
-      <div className="w-full md:w-[32%] lg:w-[28%] h-[45vh] md:h-full relative order-1 md:order-2 shadow-2xl z-10 border-l border-slate-800/80">
+      {/* Sidebar Overlay (Floating card on mobile, 30% docked sidebar on desktop) */}
+      <div className="absolute inset-0 md:relative md:w-[32%] lg:w-[28%] md:h-full z-20 pointer-events-none md:pointer-events-auto md:border-l md:border-slate-800/80 flex flex-col justify-start">
         <AgentMovementFeed
           targetImage={targetImage}
           isProcessing={isProcessing}

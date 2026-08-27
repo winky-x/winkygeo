@@ -6,6 +6,7 @@ import { LandingNavbar } from '@/components/landing/LandingNavbar';
 import { HeroUploadCard } from '@/components/landing/HeroUploadCard';
 import { Features } from '@/components/landing/Features';
 import { LiquidGlassButton } from '@/components/ui/LiquidGlassButton';
+import { LightTunnel } from '@/components/ui/LightTunnel';
 import {
   FileSearch,
   Eye,
@@ -107,42 +108,75 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-[#050813] text-slate-100 flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200 relative overflow-x-hidden font-sans">
-      {/* Deep Space Atmosphere Background */}
-      <div className="fixed inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[600px] bg-gradient-to-b from-cyan-500/10 via-blue-600/5 to-transparent blur-3xl pointer-events-none" />
+      {/* Dynamic React Bits LightTunnel Full-Page Background */}
+      <div className="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden">
+        <LightTunnel
+          cableColor="#8440c5"
+          pulseColor="#b72bb6"
+          tunnelColor="#5227FF"
+          tunnelOpacity={0}
+          speed={0.05}
+          flowDirection="inward"
+          pulseSpeed={2}
+          pulseLength={0.28}
+          pulseBlend={1}
+          pulseWidth={1}
+          cableCount={20}
+          thickness={0.35}
+          rimWidth={0.15}
+          waviness={0.3}
+          sway={0.5}
+          size={1.0}
+          centerX={0.0}
+          centerY={0.0}
+          glow={1.0}
+          fadeNear={0.5}
+          fadeFar={2}
+          brightness={1.0}
+          colorVariance={true}
+          grain={true}
+          grainIntensity={0.05}
+          opacity={0.85}
+          mouseInteraction={true}
+          mouseStrength={0.1}
+        />
+        {/* Ambient Dark Overlay to maintain ultra-crisp foreground contrast */}
+        <div className="absolute inset-0 bg-[#050813]/45 pointer-events-none" />
+      </div>
 
       {/* Floating Capsule Liquid Glass Navbar */}
       <LandingNavbar />
 
       {/* Main Hero Section */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-20 flex flex-col items-center justify-center text-center z-10 space-y-9">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-24 sm:pt-36 pb-16 sm:pb-20 flex flex-col items-center justify-center text-center z-10 space-y-6 sm:space-y-9">
         {/* Top Intelligence Pill with Liquid Glass */}
-        <div className="liquid-glass rounded-full px-4 py-1.5 inline-flex items-center space-x-2 text-xs font-mono text-cyan-300 shadow-[0_0_20px_rgba(0,240,255,0.2)]">
-          <Zap className="w-3.5 h-3.5 text-cyan-400" />
-          <span>7-Agent Parallel OSINT Pipeline • Gemini 3.1 Flash Lite</span>
+        <div className="liquid-glass rounded-full px-3 sm:px-4 py-1 sm:py-1.5 inline-flex items-center space-x-1.5 sm:space-x-2 text-[10.5px] sm:text-xs font-mono text-cyan-300 shadow-[0_0_20px_rgba(0,240,255,0.2)] max-w-full">
+          <Zap className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-400 shrink-0" />
+          <span className="truncate hidden sm:inline">7-Agent Parallel OSINT Pipeline • Gemini 3.1 Flash Lite</span>
+          <span className="truncate sm:hidden">7-Agent OSINT Pipeline • Gemini 3.1</span>
         </div>
 
         {/* Hero Title */}
-        <div className="space-y-4 max-w-4xl">
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-100 leading-[1.15]">
+        <div className="space-y-2.5 sm:space-y-4 max-w-4xl px-2 sm:px-0">
+          <h1 className="text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-100 leading-[1.2] sm:leading-[1.15]">
             Autonomous <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-500">OSINT Geolocation</span> Intelligence
           </h1>
-          <p className="text-sm sm:text-base md:text-lg text-slate-400 max-w-2xl mx-auto font-sans leading-relaxed">
+          <p className="text-xs sm:text-base md:text-lg text-slate-400 max-w-2xl mx-auto font-sans leading-relaxed">
             Decompose any photo or video frame into geographic coordinates, satellite geometry matches, and a step-by-step verifiable reasoning chain.
           </p>
         </div>
 
         {/* Hero Upload Card (Liquid Glass) */}
-        <div className="w-full pt-1">
+        <div className="w-full pt-0 sm:pt-1">
           <HeroUploadCard />
         </div>
 
         {/* Quick Preload Scenario Chips with Liquid Glass */}
-        <div className="w-full max-w-4xl text-left pt-3 space-y-2.5">
-          <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block text-center sm:text-left">
+        <div className="w-full max-w-4xl text-left pt-2 sm:pt-3 space-y-2.5">
+          <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-slate-400 block text-center sm:text-left">
             Or test with preloaded intelligence scenarios:
           </span>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3.5">
             {PRESET_SAMPLES.map((preset, idx) => (
               <button
                 key={idx}

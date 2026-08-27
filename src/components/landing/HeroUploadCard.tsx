@@ -143,7 +143,7 @@ export const HeroUploadCard: React.FC<HeroUploadCardProps> = ({ onDirectInvestig
   return (
     <div className="w-full max-w-4xl mx-auto">
       {/* Outer Container with Exact Liquid Glass High-Frost Design */}
-      <div className="liquid-glass-frost rounded-3xl p-5 sm:p-7 shadow-[0_0_80px_rgba(0,0,0,0.6)] transition-all !overflow-visible">
+      <div className="liquid-glass-frost rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 shadow-[0_0_80px_rgba(0,0,0,0.6)] transition-all !overflow-visible">
         {/* Hidden File Input */}
         <input
           ref={fileInputRef}
@@ -171,10 +171,10 @@ export const HeroUploadCard: React.FC<HeroUploadCardProps> = ({ onDirectInvestig
               ? 'transform 0.12s ease-out'
               : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
-          className={`relative rounded-2xl flex flex-col items-center justify-center overflow-hidden will-change-transform h-[380px] sm:h-[440px] md:h-[480px] ${
+          className={`relative rounded-xl sm:rounded-2xl flex flex-col items-center justify-center overflow-hidden will-change-transform h-[260px] sm:h-[440px] md:h-[480px] ${
             selectedImage
               ? 'border border-white/15 bg-black/50 p-0'
-              : `border-2 border-dashed p-6 text-center cursor-pointer ${
+              : `border-2 border-dashed p-4 sm:p-6 text-center cursor-pointer ${
                   isDragging
                     ? 'border-cyan-400 bg-cyan-950/20 scale-[0.99]'
                     : 'border-white/10 hover:border-white/25 bg-white/[0.015] hover:bg-white/[0.03]'
@@ -183,7 +183,7 @@ export const HeroUploadCard: React.FC<HeroUploadCardProps> = ({ onDirectInvestig
         >
           {selectedImage ? (
             /* Edge-to-Edge Adaptive Preview (Fills Space with Cursor Follow) */
-            <div className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-2xl group">
+            <div className="relative w-full h-full flex items-center justify-center overflow-hidden rounded-xl sm:rounded-2xl group">
               {/* Ambient Background Fill Layer */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -203,30 +203,30 @@ export const HeroUploadCard: React.FC<HeroUploadCardProps> = ({ onDirectInvestig
                     : 'translate(0px, 0px)',
                   transition: isHovered ? 'transform 0.12s ease-out' : 'transform 0.5s ease-out',
                 }}
-                className="relative z-0 w-full h-full object-contain sm:object-cover rounded-xl shadow-2xl select-none"
+                className="relative z-0 w-full h-full object-contain sm:object-cover rounded-lg sm:rounded-xl shadow-2xl select-none"
               />
 
               {/* Top-Right Clear Button (Firmly Anchored to Top Right) */}
               <button
                 type="button"
                 onClick={handleClearImage}
-                className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 p-2.5 rounded-full liquid-glass-btn bg-slate-950/75 hover:bg-slate-900/95 text-slate-200 hover:text-red-400 hover:border-red-500/80 transition-all shadow-[0_4px_20px_rgba(0,0,0,0.75)] z-30 cursor-pointer"
+                className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 p-2 sm:p-2.5 rounded-full liquid-glass-btn bg-slate-950/75 hover:bg-slate-900/95 text-slate-200 hover:text-red-400 hover:border-red-500/80 transition-all shadow-[0_4px_20px_rgba(0,0,0,0.75)] z-30 cursor-pointer"
                 title="Remove image"
               >
-                <X className="w-4 h-4 stroke-[2.4]" />
+                <X className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.4]" />
               </button>
 
               {/* Bottom-Left Status Badges */}
-              <div className="absolute bottom-3 left-3 flex flex-wrap gap-2 z-20">
-                <div className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full liquid-glass bg-black/60 backdrop-blur-xl text-xs font-mono text-slate-100 shadow-xl border border-white/10">
-                  <ImageIcon className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Target Loaded Ready</span>
+              <div className="absolute bottom-2.5 left-2.5 sm:bottom-3 sm:left-3 flex flex-wrap gap-1.5 sm:gap-2 z-20">
+                <div className="flex items-center space-x-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full liquid-glass bg-black/60 backdrop-blur-xl text-[10px] sm:text-xs font-mono text-slate-100 shadow-xl border border-white/10">
+                  <ImageIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-cyan-400" />
+                  <span>Target Loaded</span>
                 </div>
 
                 {exifGpsFound && (
-                  <div className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/60 text-xs font-mono text-emerald-300 shadow-xl backdrop-blur-xl">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>EXIF GPS: {exifGpsFound}</span>
+                  <div className="flex items-center space-x-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/60 text-[10px] sm:text-xs font-mono text-emerald-300 shadow-xl backdrop-blur-xl">
+                    <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400" />
+                    <span>GPS: {exifGpsFound}</span>
                   </div>
                 )}
               </div>
@@ -240,14 +240,14 @@ export const HeroUploadCard: React.FC<HeroUploadCardProps> = ({ onDirectInvestig
                   : 'translateX(0px) translateY(0px)',
                 transition: isHovered ? 'transform 0.12s ease-out' : 'transform 0.5s ease-out',
               }}
-              className="space-y-4 max-w-md pointer-events-none select-none"
+              className="space-y-3 sm:space-y-4 max-w-md pointer-events-none select-none px-2 sm:px-0"
             >
-              <div className="w-14 h-14 rounded-2xl liquid-glass flex items-center justify-center mx-auto text-cyan-400 shadow-[0_0_25px_rgba(0,240,255,0.15)] group-hover:scale-105 transition-transform">
-                <UploadCloud className="w-7 h-7" />
+              <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl liquid-glass flex items-center justify-center mx-auto text-cyan-400 shadow-[0_0_25px_rgba(0,240,255,0.15)] group-hover:scale-105 transition-transform">
+                <UploadCloud className="w-5 h-5 sm:w-7 sm:h-7" />
               </div>
 
-              <div className="space-y-1.5">
-                <h3 className="text-base sm:text-lg font-bold text-slate-100 tracking-wide font-sans">
+              <div className="space-y-1 sm:space-y-1.5">
+                <h3 className="text-sm sm:text-lg font-bold text-slate-100 tracking-wide font-sans">
                   Drop your image or video here
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-400 font-medium">
@@ -255,45 +255,45 @@ export const HeroUploadCard: React.FC<HeroUploadCardProps> = ({ onDirectInvestig
                 </p>
               </div>
 
-              <p className="text-[11px] font-mono text-slate-500">
-                Up to 15 MB total per upload (jpg, png, webp, heic, mp4, mov, webm)
+              <p className="text-[10px] sm:text-[11px] font-mono text-slate-500">
+                Up to 15 MB total per upload (jpg, png, webp, heic)
               </p>
             </div>
           )}
         </div>
 
         {/* Bottom Context Capsule Input Bar */}
-        <div className="mt-4 relative flex items-center h-[52px] sm:h-[56px] liquid-glass rounded-full px-4 sm:px-5 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.12),0_8px_30px_rgba(0,0,0,0.5)] transition-all !overflow-visible z-30">
+        <div className="mt-3 sm:mt-4 relative flex items-center h-[46px] sm:h-[56px] liquid-glass rounded-full px-3 sm:px-5 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.12),0_8px_30px_rgba(0,0,0,0.5)] transition-all !overflow-visible z-30">
           <input
             type="text"
             value={hintText}
             onChange={(e) => setHintText(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && selectedImage && handleLaunch()}
-            placeholder="Add any context you know... (country, source, period, etc.)"
-            className="flex-1 bg-transparent text-xs sm:text-sm font-sans text-slate-100 placeholder:text-slate-400/70 focus:outline-none pr-3"
+            placeholder="Add context (country, source, etc.)..."
+            className="flex-1 bg-transparent text-[11px] sm:text-sm font-sans text-slate-100 placeholder:text-slate-400/70 focus:outline-none pr-2 sm:pr-3 min-w-0"
           />
 
-          <div className="flex items-center space-x-2 shrink-0">
+          <div className="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
             {/* Mode Selector Pill ("⚡ Fast ▾" / "⚛ Agent ▾") */}
             <div ref={modeDropdownRef} className="relative z-50">
               <button
                 type="button"
                 onClick={() => setShowModeDropdown(!showModeDropdown)}
-                className="h-[34px] px-3.5 rounded-full bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 flex items-center space-x-2 text-xs font-sans font-medium text-slate-200 transition-all cursor-pointer select-none"
+                className="h-[30px] sm:h-[34px] px-2.5 sm:px-3.5 rounded-full bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 flex items-center space-x-1 sm:space-x-2 text-[11px] sm:text-xs font-sans font-medium text-slate-200 transition-all cursor-pointer select-none"
               >
                 {selectedMode === 'fast' ? (
-                  <svg xmlns="http://www.w3.org/2000/svg" height="15px" viewBox="0 -960 960 960" width="15px" fill="currentColor" className="text-cyan-400">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="13px" viewBox="0 -960 960 960" width="13px" fill="currentColor" className="text-cyan-400">
                     <path d="m422-232 207-248H469l29-227-185 267h139l-30 208ZM320-80l40-280H160l360-520h80l-40 320h240L400-80h-80Zm151-390Z" />
                   </svg>
                 ) : (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-purple-400">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-purple-400">
                     <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
                     <ellipse cx="12" cy="12" rx="9" ry="4.8" transform="rotate(45 12 12)" />
                     <ellipse cx="12" cy="12" rx="9" ry="4.8" transform="rotate(-45 12 12)" />
                   </svg>
                 )}
                 <span className="capitalize">{selectedMode === 'fast' ? 'Fast' : 'Agent'}</span>
-                <span className="text-[10px] text-slate-400 ml-0.5">▾</span>
+                <span className="text-[9px] sm:text-[10px] text-slate-400 ml-0.5">▾</span>
               </button>
 
               {/* Mode Dropdown Popup */}
