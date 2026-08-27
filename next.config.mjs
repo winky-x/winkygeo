@@ -1,9 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  experimental: {
-    serverComponentsExternalPackages: ['exifr', 'suncalc'],
-  },
+  serverExternalPackages: ['exifr', 'suncalc'],
   images: {
     remotePatterns: [
       {
