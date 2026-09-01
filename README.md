@@ -52,7 +52,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ## 🛠️ Stack & Pre-existing Libraries Used
 
 - **Framework**: Next.js 14 (App Router, TypeScript)
-- **AI Vision & Reasoning**: Google Gemini 3.1 Flash Lite (`gemini-2.0-flash-lite` / `@google/genai`)
+- **AI Vision & Reasoning**: Google Gemini 3
 - **Metadata Extraction**: `exifr` (High-speed binary EXIF/IPTC/XMP parser)
 - **Solar & Shadow Modeling**: `suncalc` (Azimuth, altitude, and hemisphere validation)
 - **Interactive Mapping**: `maplibre-gl` (Vector Dark OSM & ESRI World Imagery satellite tiles)
